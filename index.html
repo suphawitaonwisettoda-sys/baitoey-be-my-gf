@@ -2,10 +2,9 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Can U Be My Valentine? 💖</title>
     <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;500&display=swap" rel="stylesheet">
-    
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
@@ -13,6 +12,12 @@
             --primary-pink: #ffafbd;
             --dark-pink: #ff6b81;
             --bg-color: #fff0f3;
+            --shadow: 0 10px 30px rgba(255, 107, 129, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -21,126 +26,123 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             background-color: var(--bg-color);
             font-family: 'Itim', cursive;
             overflow: hidden;
             position: relative;
         }
 
-        /* ปรับให้หัวใจลอยช้าลง (เพิ่มเวลาจาก 10s เป็น 15-20s) */
+        /* หัวใจพื้นหลัง (แบบประหยัดสเปก) */
         .heart-bg {
             position: absolute;
             top: -10%;
-            color: rgba(255, 107, 129, 0.2);
+            color: rgba(255, 107, 129, 0.15);
             font-size: 20px;
             pointer-events: none;
-            animation: float 15s linear infinite; 
             z-index: -1;
         }
 
-        @keyframes float {
-            0% { transform: translateY(110vh) rotate(0deg); opacity: 0.8; }
-            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
-        }
-
+        /* กล่องเนื้อหาหลัก (Card) */
         .container {
             text-align: center;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 3rem;
-            border-radius: 30px;
-            box-shadow: 0 15px 35px rgba(255, 175, 189, 0.3);
-            border: 4px solid white;
-            z-index: 1;
-            max-width: 90%;
+            background: white;
+            width: 85%; /* กว้างพอดีมือถือ */
+            max-width: 360px;
+            padding: 2.5rem 1.5rem;
+            border-radius: 40px; /* ขอบมนสวยแบบโมเดิร์น */
+            box-shadow: var(--shadow);
+            border: 4px solid #fff;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            border-radius: 25px;
+            margin-bottom: 1.5rem;
         }
 
         h1 {
             color: var(--dark-pink);
-            font-size: 2.8rem;
-            margin-bottom: 2rem;
-            text-shadow: 2px 2px 0px rgba(255, 255, 255, 1);
+            font-size: 1.8rem;
+            margin: 0 0 2rem 0;
+            line-height: 1.4;
         }
 
+        /* ปุ่มกดแบบ Mobile Friendly */
         .buttons {
             display: flex;
-            justify-content: center;
-            gap: 20px;
-            height: 60px;
-            position: relative;
+            flex-direction: column; /* เรียงปุ่มบนล่างในมือถือจะกดยักษ์ง่ายกว่า */
+            gap: 15px;
+            width: 100%;
         }
 
         button {
-            padding: 10px 30px;
-            font-size: 1.4rem;
+            width: 100%;
+            padding: 16px;
+            font-size: 1.3rem;
             border: none;
-            border-radius: 50px;
+            border-radius: 25px;
             cursor: pointer;
             font-family: 'Itim', cursive;
-            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* ปรับความเร็วขยายปุ่มให้ช้าลง */
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         }
 
         #yesBtn {
-            background: linear-gradient(45deg, #ffafbd, #ffc3a0);
+            background: linear-gradient(135deg, #ffafbd 0%, #ff6b81 100%);
             color: white;
-            z-index: 2;
-        }
-
-        #yesBtn:hover {
-            transform: scale(1.1);
-            background: var(--dark-pink);
+            font-weight: 500;
         }
 
         #noBtn {
-            background-color: #f1f2f6;
-            color: #747d8c;
-            z-index: 1000;
-            white-space: nowrap;
-            /* ปรับการเลื่อนหนีให้ช้าลงและนุ่มนวลขึ้น (0.2s -> 0.4s) */
-            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1), top 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: #f8f9fa;
+            color: #adb5bd;
+            position: relative;
+            z-index: 100;
         }
 
-        .gif-container img {
-            width: 180px;
-            border-radius: 20px;
-            margin-bottom: 1rem;
-        }
-
+        /* Watermark แบบเล็กๆ */
         .watermark {
             position: fixed;
-            bottom: 15px;
-            right: 20px;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
             font-family: 'Kanit', sans-serif;
-            font-size: 20px;
+            font-size: 12px;
             color: var(--dark-pink);
             opacity: 0.3;
-            letter-spacing: 1px;
             pointer-events: none;
-            z-index: 0;
-            text-align: right;
+        }
+
+        /* ปรับสไตล์เมื่อกดสำเร็จ */
+        .success-mode {
+            border-color: #ffafbd;
+            transform: scale(1.05);
         }
     </style>
 </head>
 <body>
 
-    <audio id="loveSong" loop>
-        <source src="https://image2url.com/r2/default/audio/1775074642837-cbb90173-a944-4d26-9b9f-5f1083600c65.mp3" type="audio/mpeg">
+    <audio id="loveSong" loop preload="auto">
+        <source src="GET YOU (mp3cut.net).mp3" type="audio/mpeg">
     </audio>
 
-    <div class="container">
+    <div class="container" id="mainCard">
         <div class="gif-container">
-            <img id="mainGif" src="https://image2url.com/r2/default/gifs/1775074541889-7cad88c8-b93b-467e-b061-201392596018.gif" alt="cute cat">
+            <img id="mainGif" src="cute-cat-cutie.gif" alt="cute cat">
         </div>
         <h1 id="question">เป็นแฟนกับมอสห์ไหม? 💖</h1>
-        
-        <div class="buttons">
-            <button id="yesBtn">เป็นสิ!</button>
-            <button id="noBtn">ชั้นไม่เอาหรอก</button>
+        <div class="buttons" id="btnGroup">
+            <button id="yesBtn">เป็นสิ! ✨</button>
+            <button id="noBtn">ไม่เอาหรอก</button>
         </div>
     </div>
 
-    <div class="watermark">todax.html<br>2/4/26</div>
+    <div class="watermark">todax.html | 2/4/26</div>
 
     <script>
         const noBtn = document.getElementById('noBtn');
@@ -148,104 +150,73 @@
         const question = document.getElementById('question');
         const mainGif = document.getElementById('mainGif');
         const loveSong = document.getElementById('loveSong');
+        const mainCard = document.getElementById('mainCard');
 
+        // สร้างหัวใจแบบ Lite สำหรับมือถือ
         function createHeart() {
+            const hearts = document.getElementsByClassName('heart-bg');
+            if (hearts.length > 8) return; 
+
             const heart = document.createElement('div');
-            heart.classList.add('heart-bg');
+            heart.className = 'heart-bg';
             heart.innerHTML = '❤️';
-            heart.style.left = Math.random() * 100 + 'vw';
-            // สุ่มความเร็วให้ลอยช้าลง (12 ถึง 20 วินาที)
-            heart.style.animationDuration = Math.random() * 8 + 12 + 's';
-            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.left = Math.random() * 90 + 'vw';
+            
+            const anim = heart.animate([
+                { transform: 'translateY(110vh)', opacity: 0.7 },
+                { transform: 'translateY(-15vh)', opacity: 0 }
+            ], { 
+                duration: Math.random() * 4000 + 7000, 
+                easing: 'linear' 
+            });
+
             document.body.appendChild(heart);
-
-            setTimeout(() => {
-                heart.remove();
-            }, 20000);
+            anim.onfinish = () => heart.remove();
         }
 
-        // ปรับจังหวะการสร้างหัวใจให้ช้าลง (300ms -> 600ms)
-        setInterval(createHeart, 300);
+        let heartTimer = setInterval(createHeart, 1500);
 
+        // ฟังก์ชันเลื่อนหนี (ปรับให้ไม่ล้นจอมือถือ)
         function moveNoButton() {
-            const margin = 50; 
-            const container = document.querySelector('.container').getBoundingClientRect();
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
             
-            const screenW = window.innerWidth;
-            const screenH = window.innerHeight;
-            
-            let randomX, randomY;
-
-            do {
-                randomX = Math.random() * (screenW - noBtn.offsetWidth - margin);
-                randomY = Math.random() * (screenH - noBtn.offsetHeight - margin);
-            } while (
-                randomX > container.left - 100 && 
-                randomX < container.right + 100 &&
-                randomY > container.top - 100 && 
-                randomY < container.bottom + 100
-            );
-
             noBtn.style.position = 'fixed';
-            noBtn.style.left = randomX + 'px';
-            noBtn.style.top = randomY + 'px';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.style.width = 'auto'; // ปรับขนาดกลับเมื่อลอย
         }
 
-        noBtn.addEventListener('mouseover', moveNoButton);
         noBtn.addEventListener('touchstart', (e) => {
             e.preventDefault();
             moveNoButton();
         });
-
-        // ปรับ Particle ให้พุ่งช้าลงและนุ่มนวลขึ้น
-        function shootConfetti() {
-            const defaults = {
-                spread: 70,
-                ticks: 475, // ให้อยู่บนจอนานขึ้น
-                gravity: 0.8, // ค่อยๆ ตกลงมา (ช้าลง)
-                decay: 0.95,
-                startVelocity: 28, // ความเร็วต้นน้อยลง (เดิม 30)
-                shapes: ['heart'],
-                colors: ['#ff6b81', '#ffafbd', '#ffc3a0']
-            };
-
-            // ยิงจากซ้ายช้าๆ
-            confetti({
-                ...defaults,
-                particleCount: 50,
-                origin: { x: 0.2, y: 0.6 }
-            });
-
-            // ยิงจากขวาช้าๆ
-            confetti({
-                ...defaults,
-                particleCount: 50,
-                origin: { x: 0.8, y: 0.6 }
-            });
-
-            // ระเบิดหัวใจดวงใหญ่ตรงกลางแบบนุ่มนวล
-            setTimeout(() => {
-                confetti({
-                    ...defaults,
-                    particleCount: 60,
-                    scalar: 2,
-                    origin: { x: 0.5, y: 0.4 }
-                });
-            }, 300); // ดีเลย์นิดนึงให้ดูมีจังหวะ
-        }
+        noBtn.addEventListener('mouseover', moveNoButton);
 
         yesBtn.addEventListener('click', () => {
-            loveSong.play().catch(e => console.log("Audio play failed", e));
-            shootConfetti();
+            // เล่นเพลงทันที
+            loveSong.play();
 
-            question.innerHTML = "เย้!!!! ใบเตยมีแฟนแล้วว 💖✨<br>(รักเธอนะคั้บ)";
-            document.querySelector('.buttons').style.display = 'none';
-            mainGif.src = "https://image2url.com/r2/default/gifs/1775074590648-f9f21930-ab94-4fbe-ac1d-3bfdf8ea1f21.gif";
-            
-            // หัวใจหลังฉากพุ่งออกมาแบบมีจังหวะ
-            for(let i=0; i<20; i++) {
-                setTimeout(createHeart, i * 200);
-            }
+            // เปลี่ยน UI เป็น Success Mode
+            mainCard.classList.add('success-mode');
+            question.innerHTML = "เย้!!!! ใบเตยมีแฟนแล้วว 💖✨<br><span style='font-size: 1.2rem; opacity: 0.8;'>(รักเธอนะคั้บ)</span>";
+            document.getElementById('btnGroup').style.display = 'none';
+            mainGif.src = "cat-cute.gif";
+
+            // พลุหัวใจแบบนุ่มนวล
+            confetti({
+                particleCount: 40,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff6b81', '#ffafbd'],
+                shapes: ['heart']
+            });
+
+            // เร่งจังหวะหัวใจลอย
+            clearInterval(heartTimer);
+            heartTimer = setInterval(createHeart, 600);
         });
     </script>
 </body>
